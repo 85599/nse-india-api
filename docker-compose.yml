@@ -1,0 +1,12 @@
+services:
+  nse-api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      NSE_RATE_LIMIT_INTERVAL: "20.0"
+      NSE_CACHE_TTL: "20.0"
+      NSE_QUEUE_REQUESTS: "true"
+    restart: unless-stopped
