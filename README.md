@@ -7,6 +7,8 @@
 
 > **Self-hosted REST API & async Python SDK for live [nseindia.in](https://www.nseindia.in/) market data** — with built-in **20-second rate-limit protection** and **TTL caching** so your IP never gets blocked.
 
+![NSE India API Swagger UI](docs/swagger-preview.png)
+
 ---
 
 ## ✨ Why Use This?
