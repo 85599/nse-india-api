@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+from typing import Literal
 
 import typer
 import uvicorn
 
 from nse_api.client import NSEClient
 from nse_api.config import NSESettings
+from nse_api.mcp_server import run_mcp
 
 cli = typer.Typer(
     name="nse-api",
@@ -68,6 +70,18 @@ def option_chain(
             indent=2,
         )
     )
+
+
+@cli.command("mcp")
+def mcp_command(
+    transport: Literal["stdio", "sse", "streamable-http"] = typer.Option(
+        "stdio", help="MCP transport: stdio, sse, or streamable-http"
+    ),
+    host: str = typer.Option("127.0.0.1", help="Bind host for sse/streamable-http"),
+    port: int = typer.Option(8001, help="Bind port for sse/streamable-http"),
+) -> None:
+    """Start the NSE India MCP server for Claude, Cursor, Qoder, Hermes & AI agents."""
+    run_mcp(transport=transport, host=host, port=port)
 
 
 def main() -> None:

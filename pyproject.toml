@@ -29,6 +29,7 @@ dependencies = [
     "pydantic>=2.7.0",
     "pydantic-settings>=2.2.0",
     "typer>=0.12.0",
+    "mcp>=1.0.0",
 ]
 
 [project.optional-dependencies]
@@ -39,6 +40,7 @@ dev = [
 
 [project.scripts]
 nse-api = "nse_api.cli:main"
+nse-api-mcp = "nse_api.mcp_server:main"
 
 [project.urls]
 Homepage = "https://github.com/85599/nse-india-api"

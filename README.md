@@ -17,7 +17,7 @@
 - **Built for `nseindia.in` (NextApi v2)** — Works with NSE's modern endpoints where legacy `.com` scrapers break.
 - **Anti-Ban 20s Rate Limiter + Cache** — Enforces a configurable `20s` cooldown between live NSE requests, queues concurrent calls cleanly, and serves cached hits in `<1ms`.
 - **Complete Market Coverage** — Live quotes, order book, indices, option chain (with auto-resolved expiry & **PCR**), FII/DII, gainers/losers, ETFs, SGBs, SME, IPOs & corporate filings.
-- **REST + Python SDK + CLI** — Run as a FastAPI microservice (with Swagger UI at `/docs`), deploy via Docker, or import `NSEClient` directly in Python.
+- **REST + MCP + Python SDK + CLI** — Run as a FastAPI microservice (Swagger UI at `/docs`), connect as an **MCP Server** to Claude / Cursor / Qoder / Hermes, deploy via Docker, or import `NSEClient` in Python.
 - **Zero Paid API Keys** — Free, open-source, MIT-licensed, and ready for bots, screeners, dashboards, and algo research.
 
 ---
@@ -83,6 +83,46 @@ with NSEClient(rate_limit_interval=20.0, cache_ttl=20.0) as nse:
 nse-api quote RELIANCE
 nse-api option-chain NIFTY
 ```
+
+### 4. MCP Server (Claude, Cursor, Qoder, Hermes & AI Agents)
+
+Works with any MCP-compatible AI client over **stdio** (or `--transport streamable-http`):
+
+```bash
+nse-api-mcp
+# or via Docker (zero local Python setup):
+docker run -i --rm callmejainsahab/nse-india-api:latest nse-api-mcp
+```
+
+Add this to your MCP config (`claude_desktop_config.json`, `.cursor/mcp.json`, Qoder, or Hermes):
+
+```json
+{
+  "mcpServers": {
+    "nse-india-api": {
+      "command": "nse-api-mcp"
+    }
+  }
+}
+```
+
+<details>
+<summary>Or run the MCP server via Docker</summary>
+
+```json
+{
+  "mcpServers": {
+    "nse-india-api": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "callmejainsahab/nse-india-api:latest", "nse-api-mcp"]
+    }
+  }
+}
+```
+
+</details>
+
+**Included MCP Tools:** `get_market_status`, `get_quote`, `search_symbol`, `get_option_chain`, `get_indices`, `get_index_constituents`, `get_gainers_losers`, `get_fii_dii`, `get_oi_spurts`, `get_market_statistics`, `get_corporate_actions`, `get_current_ipos`, `get_holidays`.
 
 ---
 
