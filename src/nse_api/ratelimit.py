@@ -19,6 +19,7 @@ class FetchMetadata:
     expires_in: float
     waited_seconds: float
     rate_limit_interval: float
+    cache_age_seconds: float = 0.0
 
 
 @dataclass(slots=True)
@@ -96,6 +97,7 @@ class RateLimitedCache:
                     expires_in=max(0.0, entry.expires_at - now),
                     waited_seconds=0.0,
                     rate_limit_interval=self.min_interval,
+                    cache_age_seconds=max(0.0, now - entry.created_at),
                 )
 
         # Single-flight coalescing so concurrent callers for the same key share one fetch.
@@ -105,11 +107,13 @@ class RateLimitedCache:
             now_after = self._clock()
             entry = self._cache.get(key)
             expires_in = max(0.0, entry.expires_at - now_after) if entry else 0.0
+            age = max(0.0, now_after - entry.created_at) if entry else 0.0
             return value, FetchMetadata(
                 cache_hit=True,
                 expires_in=expires_in,
                 waited_seconds=waited,
                 rate_limit_interval=self.min_interval,
+                cache_age_seconds=age,
             )
 
         async def _run_paced_fetch() -> tuple[Any, float]:

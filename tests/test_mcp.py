@@ -62,12 +62,20 @@ def test_mcp_lists_expected_tools_and_executes_calls() -> None:
             quote_res = await mcp.call_tool("get_quote", {"symbol": "RELIANCE"})
             quote_blocks = quote_res[0] if isinstance(quote_res, tuple) else quote_res
             quote_payload = json.loads(quote_blocks[0].text)
-            assert quote_payload["equityResponse"][0]["priceInfo"]["lastPrice"] == 1234.5
+            assert quote_payload["_meta"]["cache_hit"] is False
+            assert quote_payload["_meta"]["cache_age_seconds"] == 0.0
+            assert quote_payload["data"]["equityResponse"][0]["priceInfo"]["lastPrice"] == 1234.5
+
+            quote_res2 = await mcp.call_tool("get_quote", {"symbol": "RELIANCE"})
+            quote_blocks2 = quote_res2[0] if isinstance(quote_res2, tuple) else quote_res2
+            quote_payload2 = json.loads(quote_blocks2[0].text)
+            assert quote_payload2["_meta"]["cache_hit"] is True
+            assert quote_payload2["_meta"]["cache_age_seconds"] >= 0.0
 
             oc_res = await mcp.call_tool("get_option_chain", {"symbol": "NIFTY"})
             oc_blocks = oc_res[0] if isinstance(oc_res, tuple) else oc_res
             payload = json.loads(oc_blocks[0].text)
-            assert payload["summary"]["pcr_oi"] == 1.5
+            assert payload["data"]["summary"]["pcr_oi"] == 1.5
         finally:
             await client.close()
 

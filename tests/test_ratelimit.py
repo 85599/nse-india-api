@@ -48,6 +48,7 @@ def test_cache_hit_skips_rate_limit_and_upstream() -> None:
         v2, m2 = await cache.get_or_fetch("k1", fetch)
         assert v2 == {"value": 1}
         assert m2.cache_hit is True
+        assert m2.cache_age_seconds == pytest.approx(5.0)
         assert m2.waited_seconds == 0.0
         assert calls == 1
 
