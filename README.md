@@ -87,6 +87,8 @@ nse-api option-chain NIFTY
 
 ### 4. MCP Server (Claude, Cursor, Qoder, Hermes & AI Agents)
 
+![Claude Desktop Live MCP Demo](docs/claude-demo.gif)
+
 Works with any MCP-compatible AI client over **stdio** (or `--transport streamable-http`):
 
 ```bash
