@@ -2,6 +2,7 @@
 
 [![CI](https://img.shields.io/badge/CI-pytest%20%2B%20ruff-brightgreen)](#)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![PyPI](https://img.shields.io/pypi/v/nse-india-api?color=blue)](https://pypi.org/project/nse-india-api/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-OpenAPI%203-009688)](https://fastapi.tiangolo.com/)
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-callmejainsahab%2Fnse--india--api-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/callmejainsahab/nse-india-api)
 [![nse-india-api MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/85599/nse-india-api/badges/score.svg)](https://glama.ai/mcp/servers/85599/nse-india-api)
@@ -26,13 +27,23 @@
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/85599/nse-india-api.git
-cd nse-india-api
-pip install -e .
+pip install nse-india-api
 
 # Start the API server (default 20s upstream rate-limit interval)
 nse-api serve
 ```
+
+<details>
+<summary>Or install from source</summary>
+
+```bash
+git clone https://github.com/85599/nse-india-api.git
+cd nse-india-api
+pip install -e .
+nse-api serve
+```
+
+</details>
 
 Open **Swagger Docs**: `http://localhost:8000/docs`
 
