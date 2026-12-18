@@ -1,5 +1,6 @@
 services:
   nse-api:
+    image: callmejainsahab/nse-india-api:latest
     build: .
     ports:
       - "8000:8000"
