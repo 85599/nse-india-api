@@ -4,6 +4,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-OpenAPI%203-009688)](https://fastapi.tiangolo.com/)
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-callmejainsahab%2Fnse--india--api-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/callmejainsahab/nse-india-api)
+[![nse-india-api MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/85599/nse-india-api/badges/score.svg)](https://glama.ai/mcp/servers/85599/nse-india-api)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Self-hosted REST API & async Python SDK for live [nseindia.in](https://www.nseindia.in/) market data** — with built-in **20-second rate-limit protection** and **TTL caching** so your IP never gets blocked.
